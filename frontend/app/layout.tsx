@@ -4,6 +4,7 @@ import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/dm-sans/latin-400.css";
 import "@fontsource/dm-sans/latin-600.css";
+import OpeningScreen from "../components/OpeningScreen";
 import "./site.css";
 export const metadata: Metadata = {
   title: {
@@ -20,7 +21,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <OpeningScreen />
+        {children}
+      </body>
     </html>
   );
 }
