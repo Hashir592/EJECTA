@@ -1,0 +1,178 @@
+[
+  {
+    "id": "EJ-00427E41FED7",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB1",
+    "image": "/specimens/EJ-00427E41FED7.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB1_3_04_37_mf_5x_phi0phi1_AHagg",
+    "archive_path": "particles/SOG-6-DB1_1_3_04_37_mf_5x_phi0phi1_AHagg.png",
+    "width": 991,
+    "height": 1280
+  },
+  {
+    "id": "EJ-0054E9636BD0",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-0054E9636BD0.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_2_100_mf_5x_phi0phi1_AW",
+    "archive_path": "particles/MEA-22post-DB2_1_01_2_100_mf_5x_phi0phi1_AW.png",
+    "width": 1190,
+    "height": 1280
+  },
+  {
+    "id": "EJ-006DA6C0ABE2",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-006DA6C0ABE2.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_4_23_mf_5x_phi1phi2_AHl",
+    "archive_path": "particles/MEA-22post-DB2_1_01_4_23_mf_5x_phi1phi2_AHl.png",
+    "width": 1165,
+    "height": 1280
+  },
+  {
+    "id": "EJ-0354ED6E38CD",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB2",
+    "image": "/specimens/EJ-0354ED6E38CD.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB2_2_04_35_mf_5x_phi0phi1_AHagg",
+    "archive_path": "particles/SOG-6-DB2_1_2_04_35_mf_5x_phi0phi1_AHagg.png",
+    "width": 1150,
+    "height": 1280
+  },
+  {
+    "id": "EJ-04F193B88065",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB1",
+    "image": "/specimens/EJ-04F193B88065.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB1_2_01_53_mf_5x_phi0phi1_LLtrmcn",
+    "archive_path": "particles/SOG-6-DB1_1_2_01_53_mf_5x_phi0phi1_LLtrmcn.png",
+    "width": 1060,
+    "height": 1280
+  },
+  {
+    "id": "EJ-0546DC5B88B7",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB1",
+    "image": "/specimens/EJ-0546DC5B88B7.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB1_3_01_35_mf_5x_phi0phi1_LLtrlcl",
+    "archive_path": "particles/SOG-6-DB1_1_3_01_35_mf_5x_phi0phi1_LLtrlcl.png",
+    "width": 1180,
+    "height": 1280
+  },
+  {
+    "id": "EJ-0687CEB3B9B8",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-0687CEB3B9B8.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_5_173_mf_5x_phi1phi2_LLtrmcn",
+    "archive_path": "particles/MEA-22post-DB2_1_01_5_173_mf_5x_phi1phi2_LLtrmcn.png",
+    "width": 1280,
+    "height": 1047
+  },
+  {
+    "id": "EJ-0707F680A471",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB1",
+    "image": "/specimens/EJ-0707F680A471.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB1_3_03_64_mf_5x_phi0phi1_SU",
+    "archive_path": "particles/SOG-6-DB1_1_3_03_64_mf_5x_phi0phi1_SU.png",
+    "width": 1258,
+    "height": 1280
+  },
+  {
+    "id": "EJ-070A623109F4",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-070A623109F4.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_3_9_mf_5x_phi0phi1_PX",
+    "archive_path": "particles/MEA-22post-DB2_1_01_3_9_mf_5x_phi0phi1_PX.png",
+    "width": 1280,
+    "height": 925
+  },
+  {
+    "id": "EJ-08B9FA52CCDF",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-08B9FA52CCDF.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_02_5_66_mf_5x_phi1phi2_LLtrmcn",
+    "archive_path": "particles/MEA-22post-DB2_1_02_5_66_mf_5x_phi1phi2_LLtrmcn.png",
+    "width": 1181,
+    "height": 1280
+  },
+  {
+    "id": "EJ-0C2D769C1B42",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-0C2D769C1B42.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_3_14_mf_5x_phi0phi1_PX",
+    "archive_path": "particles/MEA-22post-DB2_1_01_3_14_mf_5x_phi0phi1_PX.png",
+    "width": 1229,
+    "height": 1280
+  },
+  {
+    "id": "EJ-2AF459AFD698",
+    "volcano": "La Soufrière, Guadeloupe",
+    "eruption": "SG-DB2",
+    "image": "/specimens/EJ-2AF459AFD698.webp",
+    "magnification": "5x",
+    "source_key": "SG-DB2_2_03_26_mf_5x_phi0phi1_PG",
+    "archive_path": "particles/SOG-6-DB2_1_2_03_26_mf_5x_phi0phi1_PG.png",
+    "width": 1113,
+    "height": 1280
+  },
+  {
+    "id": "EJ-44D4B57C2CC1",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-44D4B57C2CC1.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_03_5_18_mf_5x_phi1phi2_JJtrlcs",
+    "archive_path": "particles/MEA-22post-DB2_1_03_5_18_mf_5x_phi1phi2_JJtrlcs.png",
+    "width": 1280,
+    "height": 1260
+  },
+  {
+    "id": "EJ-80361891183E",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-80361891183E.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_3_80_mf_5x_phi0phi1_JJtrmcb",
+    "archive_path": "particles/MEA-22post-DB2_1_01_3_80_mf_5x_phi0phi1_JJtrmcb.png",
+    "width": 1280,
+    "height": 1255
+  },
+  {
+    "id": "EJ-8092EC70661D",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-8092EC70661D.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_01_1_95_mf_5x_phi0phi1_JJtrmcb",
+    "archive_path": "particles/MEA-22post-DB2_1_01_1_95_mf_5x_phi0phi1_JJtrmcb.png",
+    "width": 1280,
+    "height": 1270
+  },
+  {
+    "id": "EJ-CA8CAF5CE218",
+    "volcano": "Merapi",
+    "eruption": "ME-DB2",
+    "image": "/specimens/EJ-CA8CAF5CE218.webp",
+    "magnification": "5x",
+    "source_key": "ME-DB2_03_5_16_mf_5x_phi1phi2_JJtrlcs",
+    "archive_path": "particles/MEA-22post-DB2_1_03_5_16_mf_5x_phi1phi2_JJtrlcs.png",
+    "width": 953,
+    "height": 1280
+  }
+]

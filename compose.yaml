@@ -1,0 +1,46 @@
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.runCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB: ejecta
+      FRONTEND_ORIGIN: http://localhost:${WEB_PORT:-3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      mongo:
+        condition: service_healthy
+  catalog:
+    build:
+      context: .
+      dockerfile: catalog/Dockerfile
+    environment:
+      PORT: 4001
+    ports:
+      - '127.0.0.1:4001:4001'
+  frontend:
+    build: ./frontend
+    environment:
+      API_URL: http://backend:8000
+      CATALOG_URL: http://catalog:4001
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+      - "[::1]:${WEB_PORT:-3000}:3000"
+    depends_on:
+      - backend
+      - catalog
+volumes:
+  mongo-data:
+
