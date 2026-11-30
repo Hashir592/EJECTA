@@ -58,7 +58,6 @@
   place-items: center;
   width: min(78vw, 60svh, 540px);
   aspect-ratio: 1;
-  margin-bottom: min(9svh, 78px);
   z-index: 1;
   transform-origin: 47% 57%;
   will-change: transform;
@@ -120,7 +119,6 @@
   position: relative;
   z-index: 2;
   display: flex;
-  transform: translateY(4svh);
   font: 400 clamp(3.15rem, 16vw, 12.5rem)/1 "Archivo Black", sans-serif;
   letter-spacing: -0.075em;
   padding-right: 0.075em;
@@ -132,7 +130,9 @@
 
 .ejecta-opening-letter > span {
   display: block;
-  text-shadow: 0 0.035em 0.12em #160d04b3;
+  color: #fcfaf5;
+  -webkit-text-fill-color: #fcfaf5;
+  text-shadow: 0 0.025em 0.08em #180d05a6, 0 0.1em 0.28em #e278371c;
   animation: ejecta-letter-drop 360ms cubic-bezier(.22,.77,.27,1) both;
 }
 
