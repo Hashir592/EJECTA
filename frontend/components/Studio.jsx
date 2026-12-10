@@ -3,15 +3,8 @@ import FocusDial from "./FocusDial";
 import { useState } from "react";
 import Link from "next/link";
 import { classes, api } from "@/lib/client";
-import type { Specimen } from "@/lib/catalog";
 import { useAnalysis } from "@/lib/useAnalysis";
-export default function Studio({
-  specimens,
-  initial,
-}: {
-  specimens: Specimen[];
-  initial?: string;
-}) {
+export default function Studio({ specimens, initial }) {
   const [id, change] = useState(initial || specimens[0]?.id);
   const s = specimens.find((v) => v.id === id);
   const [focus, setFocus] = useState(100),
@@ -22,7 +15,7 @@ export default function Studio({
     [comparison, compare] = useState(""),
     [position, split] = useState(50);
   const { result, busy, error, analyze, reset } = useAnalysis();
-  function select(next: string) {
+  function select(next) {
     change(next);
     setGuess("");
     reset();
@@ -50,7 +43,7 @@ export default function Studio({
       });
       setSave("Saved to notebook.");
     } catch (e) {
-      setSave((e as Error).message);
+      setSave(e.message);
     }
   }
   return (
@@ -96,7 +89,7 @@ export default function Studio({
             </div>
           )}
           <div className="instrument-controls">
-            <FocusDial value={focus} onChange={setFocus}/>
+            <FocusDial value={focus} onChange={setFocus} />
             <label>
               Zoom · {zoom.toFixed(1)}×
               <input
@@ -182,7 +175,12 @@ export default function Studio({
                       <div className="prob" key={label}>
                         <span>{label}</span>
                         <b>{Math.round(100 * p)}%</b>
-                      <meter aria-label={label + " probability"} min="0" max="1" value={p} />
+                        <meter
+                          aria-label={label + " probability"}
+                          min="0"
+                          max="1"
+                          value={p}
+                        />
                       </div>
                     ))}
                   <label>
@@ -192,9 +190,11 @@ export default function Studio({
                       onChange={(e) => compare(e.target.value)}
                     >
                       <option value="">Single specimen</option>
-                      {Object.entries(result.references).map(([label,key]) => (
-                      <option key={key} value={"/specimens/"+key+".webp"}>{label} · {key}</option>
-                    ))}
+                      {Object.entries(result.references).map(([label, key]) => (
+                        <option key={key} value={"/specimens/" + key + ".webp"}>
+                          {label} · {key}
+                        </option>
+                      ))}
                     </select>
                   </label>
                   <label>

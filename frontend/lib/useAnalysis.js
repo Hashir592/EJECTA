@@ -1,8 +1,8 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { api, type Prediction } from "./client";
+import { api } from "./client";
 export function useAnalysis() {
-  const [result, setResult] = useState<Prediction | null>(null),
+  const [result, setResult] = useState(null),
     [busy, wait] = useState(false),
     [error, fail] = useState("");
   const seq = useRef(0);
@@ -18,19 +18,19 @@ export function useAnalysis() {
     },
     [],
   );
-  async function analyze(specimen_id: string, guess: string) {
+  async function analyze(specimen_id, guess) {
     const id = ++seq.current;
     wait(true);
     fail("");
     setResult(null);
     try {
-      const r = await api<Prediction>("predict", {
+      const r = await api("predict", {
         method: "POST",
         body: JSON.stringify({ specimen_id, guess: guess || null }),
       });
       if (seq.current === id) setResult(r);
     } catch (e) {
-      if (seq.current === id) fail((e as Error).message);
+      if (seq.current === id) fail(e.message);
     } finally {
       if (seq.current === id) wait(false);
     }

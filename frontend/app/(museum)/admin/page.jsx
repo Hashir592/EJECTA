@@ -1,22 +1,21 @@
 "use client";
 import { useState } from "react";
 import { useResource } from "@/lib/useResource";
-import { api, type Prediction } from "@/lib/client";
+import { api } from "@/lib/client";
 import ResourceState from "@/components/ResourceState";
-type User = { id: string; email: string; role: string };
 export default function Admin() {
-  const users = useResource<User[]>("admin/users"),
-    logs = useResource<Prediction[]>("admin/logs");
+  const users = useResource("admin/users"),
+    logs = useResource("admin/logs");
   const [msg, feedback] = useState(""),
     [busy, wait] = useState(false);
-  async function act(path: string, method: string, body?: string) {
+  async function act(path, method, body) {
     wait(true);
     try {
       await api("admin/" + path, { method, body });
       feedback("Updated.");
       await users.reload();
     } catch (e) {
-      feedback((e as Error).message);
+      feedback(e.message);
     } finally {
       wait(false);
     }

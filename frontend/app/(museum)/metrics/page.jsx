@@ -15,21 +15,8 @@ import {
 } from "recharts";
 import { useResource } from "@/lib/useResource";
 import ResourceState from "@/components/ResourceState";
-type Metrics = {
-  model_version: string;
-  classes: string[];
-  accuracy: number;
-  precision: number;
-  recall: number;
-  f1: number;
-  confusion_matrix: number[][];
-  roc: Record<string, { fpr: number[]; tpr: number[]; auc: number }>;
-  train_count: number;
-  test_count: number;
-  created_at: string;
-};
-function Heatmap({ m }: { m: Metrics }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+function Heatmap({ m }) {
+  const canvas = useRef(null);
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");
     if (!ctx) return;
@@ -91,7 +78,7 @@ function Heatmap({ m }: { m: Metrics }) {
   );
 }
 export default function Metrics() {
-  const resource = useResource<Metrics>("metrics"),
+  const resource = useResource("metrics"),
     [selected, setSelected] = useState("");
   const m = resource.data;
   const key = selected || m?.classes[0] || "",
@@ -129,7 +116,9 @@ export default function Metrics() {
                 >
                   <XAxis type="number" domain={[0, 100]} unit="%" />
                   <YAxis type="category" dataKey="name" width={75} />
-                  <Tooltip formatter={(value) => Number(value).toFixed(2) + "%"} />
+                  <Tooltip
+                    formatter={(value) => Number(value).toFixed(2) + "%"}
+                  />
                   <Bar dataKey="value" fill="#a63825">
                     <LabelList
                       dataKey="value"

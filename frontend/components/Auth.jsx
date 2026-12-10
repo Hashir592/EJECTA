@@ -1,15 +1,15 @@
 "use client";
-import { FormEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/client";
-export default function Auth({ register = false }: { register?: boolean }) {
+export default function Auth({ register = false }) {
   const [email, setEmail] = useState(""),
     [pass, setPass] = useState(""),
     [error, fail] = useState(""),
     [busy, wait] = useState(false);
-  const [query, setQuery] = useState<string | null>(null);
+  const [query, setQuery] = useState(null);
   useEffect(() => setQuery(location.search), []);
-  async function submit(e: FormEvent) {
+  async function submit(e) {
     e.preventDefault();
     fail("");
     wait(true);
@@ -31,7 +31,7 @@ export default function Auth({ register = false }: { register?: boolean }) {
           : "/studio",
       );
     } catch (e) {
-      fail((e as Error).message);
+      fail(e.message);
     } finally {
       wait(false);
     }

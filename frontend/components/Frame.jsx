@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-export default function Frame({ children }: { children: React.ReactNode }) {
+export default function Frame({ children }) {
   const path = usePathname();
-  const [user, setUser] = useState<{ role: string } | null>(null);
+  const [user, setUser] = useState(null);
   useEffect(() => {
     fetch("/api/service/me", { cache: "no-store" })
       .then(async (r) => (r.ok ? await r.json() : null))

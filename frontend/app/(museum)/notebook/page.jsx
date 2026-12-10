@@ -1,17 +1,16 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { api, type Prediction } from "@/lib/client";
+import { api } from "@/lib/client";
 import { useResource } from "@/lib/useResource";
 import ResourceState from "@/components/ResourceState";
-type Note = { id: string; specimen_id: string; title: string; text: string };
 export default function Notebook() {
-  const notes = useResource<Note[]>("notes"),
-    history = useResource<Prediction[]>("history");
-  const [edit, setEdit] = useState<Note | null>(null),
+  const notes = useResource("notes"),
+    history = useResource("history");
+  const [edit, setEdit] = useState(null),
     [error, fail] = useState(""),
     [pending, wait] = useState(false);
-  async function mutate(id: string, method: string, body?: string) {
+  async function mutate(id, method, body) {
     wait(true);
     fail("");
     try {
@@ -19,7 +18,7 @@ export default function Notebook() {
       setEdit(null);
       await notes.reload();
     } catch (e) {
-      fail((e as Error).message);
+      fail(e.message);
     } finally {
       wait(false);
     }

@@ -1,14 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-export type Specimen = {
-  id: string;
-  volcano: string;
-  eruption: string;
-  image: string;
-  magnification?: number | string | null;
-};
-export async function getCatalog(): Promise<Specimen[]> {
+export async function getCatalog() {
   try {
     const response = await fetch(
       (process.env.CATALOG_URL || "http://localhost:4001") + "/specimens",

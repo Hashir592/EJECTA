@@ -1,4 +1,4 @@
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function api(path, init = {}) {
   const response = await fetch("/api/service/" + path, {
     ...init,
     headers: { "Content-Type": "application/json", ...init.headers },
@@ -16,23 +16,12 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
       typeof payload.detail === "string"
         ? payload.detail
         : Array.isArray(payload.detail)
-          ? payload.detail.map((x: { msg: string }) => x.msg).join(". ")
+          ? payload.detail.map((x) => x.msg).join(". ")
           : "Request failed. Please retry.",
     );
   }
-  return response.status === 204 ? (undefined as T) : response.json();
+  return response.status === 204 ? undefined : response.json();
 }
-export type Prediction = {
-  id: string;
-  specimen_id: string;
-  prediction: string;
-  expert_label: string;
-  references: Record<string,string>;
-  probabilities: Record<string, number>;
-  model_version: string;
-  created_at: string;
-  guess?: string;
-};
 export const classes = [
   "Altered material",
   "Free-crystal",

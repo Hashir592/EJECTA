@@ -1,33 +1,27 @@
 import * as THREE from "three";
 import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-
-export type FractureView = {
-  draw: (progress: number) => void;
-  destroy: () => void;
-};
-const clamp = (v: number) => Math.max(0, Math.min(1, v));
-function smooth(a: number, b: number, t: number) {
+const clamp = (v) => Math.max(0, Math.min(1, v));
+function smooth(a, b, t) {
   const x = clamp((t - a) / (b - a));
   return x * x * (3 - 2 * x);
 }
 const TAU = Math.PI * 2;
-function grain(x: number, y: number, z: number) {
+function grain(x, y, z) {
   return (
     Math.sin(8.1 * x + 2.7 * z) * Math.cos(7.3 * y - 2 * x) +
     0.36 * Math.sin(16 * z + 4 * y) * Math.sin(15 * x - 3 * y)
   );
 }
-
 // Three petals with matching jagged edges, sculpted independently so their tips
 // can peel away while their bases remain fastened to the starch.
-function hull(petal: number) {
-  const positions: number[] = [],
-    colors: number[] = [],
-    faces: number[] = [];
+function hull(petal) {
+  const positions = [],
+    colors = [],
+    faces = [];
   const slices = 33,
     bands = 39;
-  const boundary = (j: number, t: number) =>
+  const boundary = (j, t) =>
     (j * TAU) / 3 +
     0.11 * Math.sin(t * 8 + (j * TAU) / 3) +
     0.045 * Math.sin(t * 37 + (j * TAU) / 3);
@@ -69,10 +63,9 @@ function hull(petal: number) {
   mesh.computeVertexNormals();
   return mesh;
 }
-
 // An implicit folded surface forms the endosperm. The uneven lobes merge
 // below the surface and the offset ellipsoid removes the camera-facing cavity.
-function starch(material: THREE.MeshStandardMaterial) {
+function starch(material) {
   const n = 45;
   const mc = new MarchingCubes(n, material, false, false, 38000);
   mc.isolation = 0;
@@ -140,11 +133,7 @@ function starch(material: THREE.MeshStandardMaterial) {
   mc.geometry.dispose();
   return surface;
 }
-
-export function createFracture(
-  canvas: HTMLCanvasElement,
-  onLost: () => void,
-): FractureView {
+export function createFracture(canvas, onLost) {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
@@ -204,7 +193,7 @@ export function createFracture(
   const temp = new THREE.Object3D();
   let width = 0,
     height = 0;
-  const draw = (p: number) => {
+  const draw = (p) => {
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
@@ -260,7 +249,7 @@ export function createFracture(
     flecks.instanceMatrix.needsUpdate = true;
     renderer.render(scene, camera);
   };
-  const lost = (e: Event) => {
+  const lost = (e) => {
     e.preventDefault();
     onLost();
   };

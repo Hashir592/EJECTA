@@ -1,10 +1,4 @@
-export default function ResourceState({
-  error,
-  reload,
-}: {
-  error: string;
-  reload: () => void;
-}) {
+export default function ResourceState({ error, reload }) {
   return error ? (
     <div role="alert">
       <p>{error}</p>

@@ -1,7 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 const root = process.env.API_URL || "http://127.0.0.1:8000";
-type Context = { params: Promise<{ path: string[] }> };
-async function relay(req: NextRequest, ctx: Context) {
+async function relay(req, ctx) {
   const parts = (await ctx.params).path;
   if (!parts.every((p) => /^[\w-]+$/.test(p)))
     return NextResponse.json({ detail: "Unknown route" }, { status: 404 });

@@ -1,9 +1,7 @@
 "use client";
-
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./exhibition.css";
-
 const plates = [
   {
     name: "The kernel",
@@ -42,8 +40,7 @@ const specimen = {
   id: "EJ-00427E41FED7",
   image: "/specimens/EJ-00427E41FED7.webp",
 };
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+function Arrow({ diagonal = false }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -63,7 +60,6 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
     </svg>
   );
 }
-
 function StrataMark() {
   return (
     <svg
@@ -77,15 +73,13 @@ function StrataMark() {
     </svg>
   );
 }
-
-const limit = (n: number) => Math.max(0, Math.min(1, n));
-const ramp = (p: number, a: number, b: number) => limit((p - a) / (b - a));
-
+const limit = (n) => Math.max(0, Math.min(1, n));
+const ramp = (p, a, b) => limit((p - a) / (b - a));
 export default function Exhibition() {
-  const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const clip = useRef<HTMLVideoElement>(null);
-  const audio = useRef<AudioContext | null>(null);
+  const section = useRef(null);
+  const stage = useRef(null);
+  const clip = useRef(null);
+  const audio = useRef(null);
   const audible = useRef(false);
   const [sound, setSound] = useState(false);
   const [plate, setPlate] = useState(0);
@@ -140,18 +134,20 @@ export default function Exhibition() {
     let failed = false;
     let hasFrame = false;
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-
     const load = () => {
       if (started || media.matches) return;
       started = true;
       video.src = ruptureClip;
     };
-
-    const seek = (p: number) => {
+    const seek = (p) => {
       if (video.seeking || !Number.isFinite(video.duration)) return;
       const progress = ramp(p, clipStart, stops[1]);
-      const lastFrame = Math.max(0, Math.round(video.duration / clipFrameSeconds) - 1);
-      const seconds = (Math.round(progress * lastFrame) + 0.5) * clipFrameSeconds;
+      const lastFrame = Math.max(
+        0,
+        Math.round(video.duration / clipFrameSeconds) - 1,
+      );
+      const seconds =
+        (Math.round(progress * lastFrame) + 0.5) * clipFrameSeconds;
       // Keep one seek in flight and use the latest scroll position when it finishes.
       if (Math.abs(video.currentTime - seconds) > clipFrameSeconds / 2) {
         video.currentTime = seconds;
@@ -159,7 +155,6 @@ export default function Exhibition() {
         hasFrame = true;
       }
     };
-
     const render = () => {
       frame = 0;
       const p = limit((window.scrollY - trackStart) / travel);
@@ -171,13 +166,13 @@ export default function Exhibition() {
         chapter = active;
         setPlate(active);
       }
-
       const r = gentle ? stops[active] : p;
       if (!gentle && !failed && p > 0 && p < 0.6) {
         load();
         seek(p);
       }
-      const videoBlend = !gentle && !failed && hasFrame ? ramp(r, clipStart, 0.075) : 0;
+      const videoBlend =
+        !gentle && !failed && hasFrame ? ramp(r, clipStart, 0.075) : 0;
       const craterIn = ramp(r, 0.47, 0.6);
       const crater = craterIn * (1 - ramp(r, 0.76, 0.88));
       const grain = ramp(r, 0.76, 0.89);
@@ -186,8 +181,14 @@ export default function Exhibition() {
         "--kernel-opacity",
         String((1 - ramp(r, 0.09, 0.225)) * (1 - videoBlend)),
       );
-      host.style.setProperty("--clip-opacity", String(videoBlend * (1 - craterIn)));
-      host.style.setProperty("--split-opacity", String(fracture * (1 - videoBlend)));
+      host.style.setProperty(
+        "--clip-opacity",
+        String(videoBlend * (1 - craterIn)),
+      );
+      host.style.setProperty(
+        "--split-opacity",
+        String(fracture * (1 - videoBlend)),
+      );
       host.style.setProperty(
         "--rupture-scale",
         String(gentle ? 1 : 1 + ramp(r, 0.43, 0.6) * 0.18),
@@ -215,7 +216,6 @@ export default function Exhibition() {
       setReduced(media.matches);
       schedule();
     };
-
     // Give the opening photograph and fonts priority. Scroll can start the clip sooner.
     const warmup = window.setTimeout(load, 400);
     window.addEventListener("scroll", schedule, { passive: true });
@@ -243,7 +243,7 @@ export default function Exhibition() {
       }
     };
   }, [pop]);
-  const go = (i: number) => {
+  const go = (i) => {
     const el = section.current;
     if (!el || !stage.current) return;
     window.scrollTo({

@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-export function proxy(req: NextRequest) {
+import { NextResponse } from "next/server";
+export function proxy(req) {
   if (req.cookies.has("ejecta_session")) return NextResponse.next();
   const url = new URL("/login", req.url);
   url.searchParams.set("next", req.nextUrl.pathname + req.nextUrl.search);

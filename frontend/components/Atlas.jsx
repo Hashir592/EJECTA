@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import type { Specimen } from "@/lib/catalog";
-export default function Atlas({ specimens }: { specimens: Specimen[] }) {
+export default function Atlas({ specimens }) {
   const [volcano, select] = useState("All volcanoes");
   const rows = specimens.filter(
     (s) => volcano === "All volcanoes" || s.volcano === volcano,
