@@ -1,4 +1,5 @@
 "use client";
+// Lab 7: useRef to read the dial's DOM element; Lab 5: mouse/keyboard event handling.
 import { useRef } from "react";
 export default function FocusDial({ value, onChange }) {
   const origin = useRef({ y: 0, value: 0 });

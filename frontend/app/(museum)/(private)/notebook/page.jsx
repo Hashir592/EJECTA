@@ -1,4 +1,5 @@
 "use client";
+// Notebook page: Lab 12 CRUD on /notes (create, read, update, delete). Lab 7: useReducer; Lab 5: controlled form inputs and onSubmit.
 // Notebook page (CSR): data is fetched in the browser after the page loads.
 import { useReducer, useState } from "react";
 import Link from "next/link";

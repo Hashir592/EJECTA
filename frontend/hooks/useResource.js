@@ -1,4 +1,5 @@
 "use client";
+// Lab 7: custom hook. Fetches one API path (Lab 12) with useEffect and returns { data, error, reload }.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
 export function useResource(path) {

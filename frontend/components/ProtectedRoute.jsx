@@ -1,4 +1,5 @@
 "use client";
+// Lab 10 (TaskFlow): ProtectedRoute. Redirects to /login when there is no user, shows 403 for the wrong role.
 // TaskFlow extension: a protected route. Not signed in -> redirect to /login.
 // role="admin" also blocks normal users (the backend returns 403 to them anyway).
 import { useEffect } from "react";

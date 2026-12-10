@@ -1,3 +1,4 @@
+# Project brief (AI) step 3 of 5: build the features the model learns from.
 """Construct the persisted, measurement-only preprocessing graph."""
 import numpy as np
 from sklearn.compose import ColumnTransformer

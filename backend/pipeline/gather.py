@@ -1,3 +1,4 @@
+# Project brief (AI) step 1 of 5: gather the VolcAshDB data and check it.
 """Gather a checksum-verified VolcAshDB release and validate source records."""
 import csv
 import hashlib

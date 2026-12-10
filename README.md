@@ -10,22 +10,46 @@ EJECTA is a scroll-driven science exhibition and an ash-identification studio. F
 | Sohaib ul hassan | 241377 |
 | Kashir Waheed | 241375 |
 
-## Run locally
+## Run locally (lab style — main way)
 
-Install Docker Desktop with Compose, start its engine, and open a terminal in the project directory. On first setup in PowerShell, create a local secret with the following commands.
+You need Python 3.12+, Node.js 22+ and MongoDB Community running on `localhost:27017`. Commands are for Mac/Linux; on Windows use `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
 
-```powershell
-if (!(Test-Path .env)) {
-  $secret = [byte[]]::new(48)
-  [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($secret)
-  Set-Content .env ("JWT_SECRET=" + [Convert]::ToBase64String($secret))
-}
-docker compose -p ejecta up --build -d
+**1. Secrets.** Copy `.env.example` to `.env` in this folder and fill in the values. `JWT_SECRET` must be at least 32 random characters, e.g. from `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`. `ADMIN_EMAIL` / `ADMIN_PASSWORD` create the admin account on first start (10+ characters with a letter and a number; use a normal email domain, not `.test`).
+
+**2. Backend (FastAPI, port 8000)** — terminal 1:
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+`load_dotenv()` reads the `.env` from step 1. API docs: http://localhost:8000/docs
+
+**3. Catalog (Express, port 4001)** — terminal 2, optional (the atlas falls back to the shipped list if it isn't running):
+```bash
+cd catalog
+npm install
+PORT=4001 npm start
 ```
 
-Open [the exhibition](http://localhost:3000). Choose **Open lab**, create an account and select a grain. MongoDB retains notebooks and prediction history in a named volume. Use `docker compose -p ejecta stop` to stop the services, or `docker compose -p ejecta logs` to inspect startup. The first build downloads dependencies. The research table, fitted pipeline, fonts, exhibition art and curated photographs are included for subsequent offline use.
+**4. Frontend (Next.js, port 3000)** — terminal 3:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open http://localhost:3000, choose **Open lab**, create an account and select a grain. If the API is not on `localhost:8000`, set `NEXT_PUBLIC_API_URL` before `npm run dev`.
 
-To enable administrator access, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the local environment file **before first registering that email**, then recreate the backend service. Use at least 10 characters with a letter and a number. The admin page manages users, reloads the fitted model and displays prediction logs. The admin-only retraining endpoint also runs the full pipeline.
+## Run with Docker (optional)
+
+With Docker running and `.env` filled in as in step 1:
+```bash
+docker compose -p ejecta up --build -d
+```
+Open http://localhost:3000. Stop with `docker compose -p ejecta stop`; see logs with `docker compose -p ejecta logs`.
+
+The admin page manages users, reloads the fitted model and shows prediction logs. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` **before first registering that email**.
 
 ## Demonstration
 
@@ -51,7 +75,7 @@ The course-approved VolcAshDB dataset provides the ash measurements and referenc
 
 ## Engineering
 
-- **Frontend** — Next.js App Router, React, TypeScript, scroll-controlled video, Canvas and Recharts. Next forwards private calls to FastAPI with a short-lived token held in an HTTP-only cookie.
-- **Backend** — FastAPI, Pydantic, scikit-learn and MongoDB. Access local API documentation at [FastAPI docs](http://localhost:8000/docs). Reproduce training using `docker compose -p ejecta exec backend python -m pipeline.model` and reload in Admin.
-- **Catalog** — Express serves the public specimen list and filtering. The shipped manifest allows static generation before the catalog service starts. Run catalog checks with `npm ci --prefix catalog` and `npm test --prefix catalog`. Run frontend type checks with `npm ci --prefix frontend` and `npm run typecheck --prefix frontend`.
+- **Frontend** — Next.js App Router and React in plain JavaScript, scroll-controlled video, Canvas and Recharts. The browser calls FastAPI with `fetch()` and keeps the short-lived JWT in `localStorage` (see `context/AuthContext.jsx`).
+- **Backend** — FastAPI, Pydantic, scikit-learn and MongoDB. Access local API documentation at [FastAPI docs](http://localhost:8000/docs). Reproduce training with `python -m pipeline.model` inside `backend/` (or `docker compose -p ejecta exec backend python -m pipeline.model`) and reload in Admin.
+- **Catalog** — Express serves the public specimen list and filtering. The shipped manifest allows static generation before the catalog service starts. Run catalog checks with `npm ci --prefix catalog` and `npm test --prefix catalog`. Check the frontend builds with `npm run build --prefix frontend`.
 

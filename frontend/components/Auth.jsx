@@ -1,4 +1,5 @@
 "use client";
+// Login/register form. Lab 5: controlled inputs, onSubmit, show/hide password toggle. Lab 10: useAuth() from the Context.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

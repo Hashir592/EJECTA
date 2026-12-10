@@ -1,3 +1,4 @@
+// Lab 9 (Next.js): the root layout. It wraps every page in <html>/<body> and loads the fonts and global CSS (Lab 1).
 import "@fontsource/archivo-black/latin-400.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";

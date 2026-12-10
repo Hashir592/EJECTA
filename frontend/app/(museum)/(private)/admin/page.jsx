@@ -1,4 +1,5 @@
 "use client";
+// Admin page (brief: role-based access). Lab 11: list rendering with .map() and conditional rendering; Lab 5: state + events; Lab 12: calls the admin API.
 import { useState } from "react";
 import { useResource } from "@/hooks/useResource";
 import { api } from "@/lib/client";

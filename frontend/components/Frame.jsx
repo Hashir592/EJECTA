@@ -1,4 +1,5 @@
 "use client";
+// Site header + nav. Lab 10: useAuth() context; Lab 11: conditional rendering (Admin link only for admins).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";

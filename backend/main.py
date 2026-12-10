@@ -1,3 +1,4 @@
+# Lab 12 (FastAPI + MongoDB): all API routes, PyMongo queries, CORS, middleware and error handlers.
 """EJECTA's Mongo-backed studio, inference and administration API."""
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone

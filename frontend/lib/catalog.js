@@ -1,4 +1,4 @@
-import "server-only";
+// Lab 9 (Next.js): server-side data loading with fetch() and revalidate (ISR). Reads the specimen catalog.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 export async function getCatalog() {

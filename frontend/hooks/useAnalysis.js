@@ -1,4 +1,5 @@
 "use client";
+// Lab 7: custom hook. Sends the specimen to POST /predict (Lab 12) and keeps loading/result/error in state.
 import { useState, useRef, useEffect } from "react";
 import { api } from "@/lib/client";
 export function useAnalysis() {

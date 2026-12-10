@@ -1,3 +1,4 @@
+// Lab 9 (Next.js): a static page (SSG) explaining the method; Link for client-side navigation.
 import Link from "next/link";
 export default function Methods() {
   return (

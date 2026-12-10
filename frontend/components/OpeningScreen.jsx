@@ -1,4 +1,5 @@
 "use client";
+// Opening animation. Lab 7: useState + useEffect that adds an event listener and removes it in the cleanup function.
 import { useEffect, useState } from "react";
 import "./opening-screen.css";
 export default function OpeningScreen() {

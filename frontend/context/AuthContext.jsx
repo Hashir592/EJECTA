@@ -1,5 +1,5 @@
 "use client";
-// Lab 6 + TaskFlow: Context API (createContext -> Provider -> useContext).
+// Lab 10 (TaskFlow): Context API (createContext -> Provider -> useContext).
 // Holds the signed-in user once, so any component can read it without prop drilling.
 import { createContext, useContext, useEffect, useState } from "react";
 import { api, saveToken, clearToken, getToken } from "@/lib/client";

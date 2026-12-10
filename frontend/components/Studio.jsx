@@ -1,4 +1,5 @@
 "use client";
+// The lab bench. Lab 5: state + events; Lab 7: custom hooks (useAnalysis, useLocalStorage); Lab 12: POST /predict.
 import FocusDial from "./FocusDial";
 import { useState } from "react";
 import Link from "next/link";

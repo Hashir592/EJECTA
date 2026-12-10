@@ -1,4 +1,5 @@
 "use client";
+// Metrics page (brief: charts of the ML results, drawn with the Recharts library). Lab 7: useState/useEffect/useRef; Lab 11: .map() lists.
 import { useEffect, useRef, useState } from "react";
 import {
   ResponsiveContainer,

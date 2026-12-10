@@ -1,3 +1,4 @@
+// Lab 2/3 (JavaScript ES6): a plain JS module with import, const, arrow functions and .map(). Draws the 3D fracture with the three.js library.
 import * as THREE from "three";
 import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";

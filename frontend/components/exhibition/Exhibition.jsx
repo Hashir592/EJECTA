@@ -1,4 +1,5 @@
 "use client";
+// Animated home page (GSAP + three.js libraries). Lab 7: useRef, useEffect with cleanup, useCallback; Lab 5: event handling.
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./exhibition.css";

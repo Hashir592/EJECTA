@@ -1,3 +1,4 @@
+# Project brief (security): OAuth2 password flow, JWT tokens, Argon2 password hashing, user/admin roles. Built on FastAPI's Depends (Lab 12).
 """OAuth2 bearer verification, live roles and Argon2id password hashing."""
 from datetime import datetime, timedelta, timezone
 import jwt
