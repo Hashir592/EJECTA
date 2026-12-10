@@ -1,16 +1,11 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 export default function Frame({ children }) {
   const path = usePathname();
-  const [user, setUser] = useState(null);
-  useEffect(() => {
-    fetch("/api/service/me", { cache: "no-store" })
-      .then(async (r) => (r.ok ? await r.json() : null))
-      .then(setUser)
-      .catch(() => setUser(null));
-  }, [path]);
+  const router = useRouter();
+  const { user, logout } = useAuth(); // read from AuthContext, no prop drilling
   const links = [
     ["/", "Exhibition"],
     ["/atlas", "Atlas"],
@@ -43,9 +38,9 @@ export default function Frame({ children }) {
         {user ? (
           <button
             className="quiet"
-            onClick={async () => {
-              await fetch("/api/service/logout", { method: "POST" });
-              location.assign("/");
+            onClick={() => {
+              logout();
+              router.push("/");
             }}
           >
             Sign out

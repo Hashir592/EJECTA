@@ -1,31 +1,27 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { api } from "@/lib/client";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 export default function Auth({ register = false }) {
   const [email, setEmail] = useState(""),
     [pass, setPass] = useState(""),
     [error, fail] = useState(""),
     [busy, wait] = useState(false);
   const [query, setQuery] = useState(null);
+  const [showPass, setShowPass] = useState(false); // Lab 2: show/hide password
+  const { login, register: signUp } = useAuth();
+  const router = useRouter();
   useEffect(() => setQuery(location.search), []);
   async function submit(e) {
     e.preventDefault();
     fail("");
     wait(true);
     try {
-      if (register)
-        await api("register", {
-          method: "POST",
-          body: JSON.stringify({ email, password: pass }),
-        });
-      await api("token", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ username: email, password: pass }),
-      });
+      if (register) await signUp(email, pass);
+      else await login(email, pass);
       const next = new URLSearchParams(location.search).get("next");
-      location.assign(
+      router.push(
         next && /^\/(studio|metrics|admin|notebook)(\?|$)/.test(next)
           ? next
           : "/studio",
@@ -60,7 +56,7 @@ export default function Auth({ register = false }) {
           <label>
             Password
             <input
-              type="password"
+              type={showPass ? "text" : "password"}
               autoComplete={register ? "new-password" : "current-password"}
               value={pass}
               onChange={(e) => setPass(e.target.value)}
@@ -70,6 +66,13 @@ export default function Auth({ register = false }) {
               minLength={register ? 10 : 1}
             />
           </label>
+          <button
+            type="button"
+            className="quiet"
+            onClick={() => setShowPass(!showPass)}
+          >
+            {showPass ? "Hide password" : "Show password"}
+          </button>
           {register && (
             <small>
               Use at least 10 characters, including a letter and a number.
