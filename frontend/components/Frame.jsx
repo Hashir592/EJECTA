@@ -1,10 +1,9 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 export default function Frame({ children }) {
   const path = usePathname();
-  const router = useRouter();
   const { user, logout } = useAuth(); // read from AuthContext, no prop drilling
   const links = [
     ["/", "Exhibition"],
@@ -38,10 +37,7 @@ export default function Frame({ children }) {
         {user ? (
           <button
             className="quiet"
-            onClick={() => {
-              logout();
-              router.push("/");
-            }}
+            onClick={logout}
           >
             Sign out
           </button>

@@ -38,9 +38,11 @@ export function AuthProvider({ children }) {
     await login(email, password);
   }
 
+  // Forget the token and do a full page load of "/" (this also resets all React state).
+  // We don't call setUser(null) first: that would make <ProtectedRoute> redirect to /login.
   function logout() {
     clearToken();
-    setUser(null);
+    window.location.assign("/");
   }
 
   return (

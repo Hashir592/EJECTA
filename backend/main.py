@@ -5,6 +5,8 @@ import json
 import logging
 import os
 from threading import Lock
+import re
+import time
 from uuid import uuid4
 import joblib
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
@@ -12,6 +14,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
+from dotenv import load_dotenv
 from pymongo import MongoClient, ReturnDocument
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from pipeline.gather import ARTIFACT, FEATURES
@@ -19,6 +22,11 @@ from pipeline.model import train
 from schemas import NoteInput, Predict, Prediction, Register, RoleChange, Token, UserView
 from security import admin, current_user, hasher, issue, verify
 
+# Lab 12: python-dotenv reads secrets (JWT_SECRET, MONGO_URI, ...) from the .env file
+# into os.environ, so no secret is ever written in the code.
+load_dotenv()
+
+logging.basicConfig(level=logging.INFO)
 LOG = logging.getLogger("ejecta")
 model_lock = Lock()
 
@@ -69,6 +77,18 @@ async def lifespan(app):
 app = FastAPI(title="EJECTA Laboratory",version="1.0.0",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=[os.getenv("FRONTEND_ORIGIN","http://localhost:3000")],
     allow_methods=["GET","POST","PUT","DELETE"],allow_headers=["Authorization","Content-Type"])
+
+# Middleware lecture: a custom HTTP middleware runs before AND after every request.
+# Before: note the start time. call_next() runs the actual route.
+# After: log method, path, status code and how long it took, and add a response header.
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    duration_ms = (time.perf_counter() - start) * 1000
+    response.headers["X-Process-Time-ms"] = f"{duration_ms:.1f}"
+    LOG.info("%s %s -> %s (%.1f ms)", request.method, request.url.path, response.status_code, duration_ms)
+    return response
 
 @app.exception_handler(RequestValidationError)
 async def invalid_request(request, exc):
@@ -145,8 +165,20 @@ def metrics(request: Request,user=Depends(current_user)):
     return request.app.state.db.metrics.find_one({"_id":version},{"_id":0})
 
 @app.get("/notes")
-def notes(request: Request,limit: int=Query(100,ge=1,le=200),skip: int=Query(0,ge=0),user=Depends(current_user)):
-    return page(request.app.state.db.notes,{"user_id":user["_id"]},limit,skip,{"user_id":0})
+def notes(request: Request, search: str = "", limit: int = Query(100, ge=1, le=200),
+          skip: int = Query(0, ge=0), user=Depends(current_user)):
+    # Lab 12: optional ?search= query param -> case-insensitive $regex on the title.
+    # re.escape() stops the user's text being treated as a regex pattern.
+    query = {"user_id": user["_id"]}
+    if search:
+        query["title"] = {"$regex": re.escape(search), "$options": "i"}
+    return page(request.app.state.db.notes, query, limit, skip, {"user_id": 0})
+
+# Lab 12: route order matters. /notes/count must come BEFORE /notes/{note_id},
+# otherwise FastAPI would treat the word "count" as a note_id.
+@app.get("/notes/count")
+def count_notes(request: Request, user=Depends(current_user)):
+    return {"count": request.app.state.db.notes.count_documents({"user_id": user["_id"]})}
 
 @app.post("/notes",status_code=201)
 def new_note(body: NoteInput,request: Request,user=Depends(current_user)):
@@ -165,11 +197,13 @@ def read_note(note_id: str,request: Request,user=Depends(current_user)):
 @app.put("/notes/{note_id}")
 def edit_note(note_id: str,body: NoteInput,request: Request,user=Depends(current_user)):
     require_specimen(request.app.state.bundle,body.specimen_id)
-    record = request.app.state.db.notes.find_one_and_update({"_id":note_id,"user_id":user["_id"]},
-        {"$set":dict(body.model_dump(),updated_at=now())},projection={"user_id":0},return_document=ReturnDocument.AFTER)
-    if not record:
-        raise HTTPException(404,"Entry not found.")
-    return present(record)
+    notes = request.app.state.db.notes
+    owner_filter = {"_id": note_id, "user_id": user["_id"]}
+    # Lab 12: update_one + $set changes only the listed fields.
+    result = notes.update_one(owner_filter, {"$set": {**body.model_dump(), "updated_at": now()}})
+    if result.matched_count == 0:  # no note with this id belongs to this user
+        raise HTTPException(404, "Entry not found.")
+    return present(notes.find_one(owner_filter, {"user_id": 0}))
 
 @app.delete("/notes/{note_id}",status_code=204)
 def delete_note(note_id: str,request: Request,user=Depends(current_user)):
