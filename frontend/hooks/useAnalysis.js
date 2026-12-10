@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { api } from "./client";
+import { api } from "@/lib/client";
 export function useAnalysis() {
   const [result, setResult] = useState(null),
     [busy, wait] = useState(false),

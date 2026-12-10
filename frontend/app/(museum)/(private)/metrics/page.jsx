@@ -13,7 +13,7 @@ import {
   ReferenceLine,
   CartesianGrid,
 } from "recharts";
-import { useResource } from "@/lib/useResource";
+import { useResource } from "@/hooks/useResource";
 import ResourceState from "@/components/ResourceState";
 function Heatmap({ m }) {
   const canvas = useRef(null);
@@ -25,8 +25,7 @@ function Heatmap({ m }) {
     m.confusion_matrix.forEach((row, i) =>
       row.forEach((v, j) => {
         const t = v / max;
-        ctx.fillStyle =
-          "rgb(" + [243 - 98 * t, 231 - 185 * t, 214 - 180 * t].join(",") + ")";
+        ctx.fillStyle = "rgb(" + [243 - 98 * t, 231 - 185 * t, 214 - 180 * t].join(",") + ")";
         ctx.fillRect(j * size, i * size, size - 2, size - 2);
         ctx.fillStyle = t > 0.52 ? "white" : "#201c18";
         ctx.textAlign = "center";
@@ -92,8 +91,7 @@ export default function Metrics() {
       ) : (
         <>
           <p className="lead">
-            {m.test_count.toLocaleString()} held-out observations ·{" "}
-            {m.model_version}
+            {m.test_count.toLocaleString()} held-out observations · {m.model_version}
           </p>
           <div className="graphs">
             <section>
@@ -116,9 +114,7 @@ export default function Metrics() {
                 >
                   <XAxis type="number" domain={[0, 100]} unit="%" />
                   <YAxis type="category" dataKey="name" width={75} />
-                  <Tooltip
-                    formatter={(value) => Number(value).toFixed(2) + "%"}
-                  />
+                  <Tooltip formatter={(value) => Number(value).toFixed(2) + "%"} />
                   <Bar dataKey="value" fill="#a63825">
                     <LabelList
                       dataKey="value"
@@ -135,10 +131,7 @@ export default function Metrics() {
               <h2>ROC curve</h2>
               <label>
                 Class
-                <select
-                  value={key}
-                  onChange={(e) => setSelected(e.target.value)}
-                >
+                <select value={key} onChange={(e) => setSelected(e.target.value)}>
                   {m.classes.map((c) => (
                     <option key={c}>{c}</option>
                   ))}
@@ -147,9 +140,7 @@ export default function Metrics() {
               {roc && (
                 <>
                   <ResponsiveContainer width="100%" height={245}>
-                    <LineChart
-                      data={roc.fpr.map((f, i) => ({ f, t: roc.tpr[i] }))}
-                    >
+                    <LineChart data={roc.fpr.map((f, i) => ({ f, t: roc.tpr[i] }))}>
                       <CartesianGrid strokeDasharray="3 5" />
                       <XAxis type="number" dataKey="f" domain={[0, 1]} />
                       <YAxis type="number" domain={[0, 1]} />
@@ -161,17 +152,11 @@ export default function Metrics() {
                         stroke="#aaa"
                       />
                       <Tooltip />
-                      <Line
-                        dataKey="t"
-                        stroke="#a63825"
-                        dot={false}
-                        strokeWidth={2}
-                      />
+                      <Line dataKey="t" stroke="#a63825" dot={false} strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
                   <small>
-                    False positive rate (x) · True positive rate (y) · AUC{" "}
-                    {roc.auc.toFixed(3)}
+                    False positive rate (x) · True positive rate (y) · AUC {roc.auc.toFixed(3)}
                   </small>
                 </>
               )}

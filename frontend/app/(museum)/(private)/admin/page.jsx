@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useResource } from "@/lib/useResource";
+import { useResource } from "@/hooks/useResource";
 import { api } from "@/lib/client";
 import ResourceState from "@/components/ResourceState";
 export default function Admin() {
@@ -28,11 +28,7 @@ export default function Admin() {
         <ResourceState {...users} />
       ) : (
         <>
-          <button
-            disabled={busy}
-            className="action"
-            onClick={() => act("reload", "POST")}
-          >
+          <button disabled={busy} className="action" onClick={() => act("reload", "POST")}>
             Reload trained model
           </button>
           <p role="status">{msg}</p>
@@ -45,11 +41,7 @@ export default function Admin() {
                 aria-label={"Role for " + u.email}
                 value={u.role}
                 onChange={(e) =>
-                  act(
-                    "users/" + u.id,
-                    "PUT",
-                    JSON.stringify({ role: e.target.value }),
-                  )
+                  act("users/" + u.id, "PUT", JSON.stringify({ role: e.target.value }))
                 }
               >
                 <option>user</option>
@@ -58,8 +50,7 @@ export default function Admin() {
               <button
                 disabled={busy}
                 onClick={() => {
-                  if (confirm("Remove this user?"))
-                    void act("users/" + u.id, "DELETE");
+                  if (confirm("Remove this user?")) void act("users/" + u.id, "DELETE");
                 }}
               >
                 Remove
@@ -72,8 +63,7 @@ export default function Admin() {
           ) : logs.data.length ? (
             logs.data.map((l) => (
               <p className="log-row" key={l.id}>
-                {l.specimen_id} · {l.prediction} ·{" "}
-                {new Date(l.created_at).toLocaleString()}
+                {l.specimen_id} · {l.prediction} · {new Date(l.created_at).toLocaleString()}
               </p>
             ))
           ) : (

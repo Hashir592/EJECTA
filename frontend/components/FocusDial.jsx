@@ -19,9 +19,7 @@ export default function FocusDial({ value, onChange }) {
         }}
         onPointerMove={(e) => {
           if (e.currentTarget.hasPointerCapture(e.pointerId))
-            adjust(
-              origin.current.value + (origin.current.y - e.clientY) * 1.25,
-            );
+            adjust(origin.current.value + (origin.current.y - e.clientY) * 1.25);
         }}
         onKeyDown={(e) => {
           const changes = {

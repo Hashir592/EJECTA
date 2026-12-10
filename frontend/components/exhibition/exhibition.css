@@ -47,12 +47,7 @@
   position: sticky;
   top: 0;
   isolation: isolate;
-  background: radial-gradient(
-    ellipse at 72% 49%,
-    #27251d 0%,
-    #181813 40%,
-    #121310 80%
-  );
+  background: radial-gradient(ellipse at 72% 49%, #27251d 0%, #181813 40%, #121310 80%);
 }
 .ex-header {
   height: 80px;
@@ -212,8 +207,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, #151611df 2%, #15161181 42%, transparent 75%),
+  background: linear-gradient(90deg, #151611df 2%, #15161181 42%, transparent 75%),
     linear-gradient(0deg, #191a14c4, transparent 30%);
 }
 .ex-grain {
@@ -259,7 +253,7 @@
 .ex-scene-copy h1,
 .ex-scene-copy h2 {
   font:
-    900 clamp(64px, 12.1vw, 235px)/0.82 "Archivo Black",
+    900 clamp(64px, 12.1vw, 235px) / 0.82 "Archivo Black",
     "Arial Black",
     sans-serif;
   letter-spacing: -0.085em;
@@ -273,7 +267,7 @@
 .ex-deck {
   max-width: 15em;
   font:
-    400 clamp(23px, 2.3vw, 43px)/1.12 "Instrument Serif",
+    400 clamp(23px, 2.3vw, 43px) / 1.12 "Instrument Serif",
     Georgia,
     serif;
   letter-spacing: -0.018em;
@@ -578,13 +572,7 @@
     display: none;
   }
   .ex-crater:after {
-    background: linear-gradient(
-      0deg,
-      #171813 0%,
-      #171813ea 18%,
-      #17181338 62%,
-      transparent
-    );
+    background: linear-gradient(0deg, #171813 0%, #171813ea 18%, #17181338 62%, transparent);
   }
 }
 @media (max-width: 370px) {
@@ -649,4 +637,6 @@
   }
 }
 
-.ex-visual { mix-blend-mode: lighten; }
+.ex-visual {
+  mix-blend-mode: lighten;
+}

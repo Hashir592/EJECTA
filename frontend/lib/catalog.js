@@ -10,9 +10,6 @@ export async function getCatalog() {
     if (response.ok) return await response.json();
   } catch {}
   return JSON.parse(
-    await readFile(
-      path.join(process.cwd(), "public/specimens/catalog.json"),
-      "utf8",
-    ),
+    await readFile(path.join(process.cwd(), "public/specimens/catalog.json"), "utf8"),
   );
 }

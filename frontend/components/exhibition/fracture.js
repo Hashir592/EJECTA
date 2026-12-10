@@ -27,20 +27,12 @@ function hull(petal) {
     0.045 * Math.sin(t * 37 + (j * TAU) / 3);
   for (let row = 0; row <= bands; row++) {
     const t = row / bands;
-    const radius =
-      Math.pow(Math.max(0.0001, Math.sin(t * Math.PI)), 0.73) *
-      (0.77 + 0.36 * t);
+    const radius = Math.pow(Math.max(0.0001, Math.sin(t * Math.PI)), 0.73) * (0.77 + 0.36 * t);
     for (let col = 0; col <= slices; col++) {
       const u = col / slices;
-      const theta = THREE.MathUtils.lerp(
-        boundary(petal, t),
-        boundary(petal + 1, t),
-        u,
-      );
+      const theta = THREE.MathUtils.lerp(boundary(petal, t), boundary(petal + 1, t), u);
       const indent =
-        0.12 *
-        Math.exp(-Math.pow(Math.sin(theta + 0.45) / 0.21, 2)) *
-        Math.sin(Math.PI * t);
+        0.12 * Math.exp(-Math.pow(Math.sin(theta + 0.45) / 0.21, 2)) * Math.sin(Math.PI * t);
       const r = radius * (1 + 0.045 * Math.sin(3 * theta + 0.9) - indent);
       const x = 0.82 * r * Math.cos(theta) + 0.15 * (1 - t) * (1 - t);
       const y = (t - 0.5) * 2.1 + 0.045 * Math.cos(2 * theta) * radius;
@@ -88,8 +80,7 @@ function starch(material) {
         let d = 1;
         for (const [cx, cy, cz, rx, ry, rz] of lobes) {
           const distance =
-            (Math.hypot((X - cx) / rx, (Y - cy) / ry, (Z - cz) / rz) - 1) *
-            Math.min(rx, ry, rz);
+            (Math.hypot((X - cx) / rx, (Y - cy) / ry, (Z - cz) / rz) - 1) * Math.min(rx, ry, rz);
           const h = Math.max(0.063 - Math.abs(d - distance), 0) / 0.063;
           d = Math.min(distance, d) - h * h * 0.016;
         }
@@ -97,13 +88,7 @@ function starch(material) {
           0.024 * grain(X * 1.8, Y * 1.7, Z * 1.7) +
           0.008 * Math.sin(28 * X + 13 * Y) * Math.cos(26 * Z);
         const cavity =
-          (Math.hypot(
-            (X - 0.015) / 0.21,
-            (Y - 0.08) / 0.19,
-            (Z - 0.36) / 0.33,
-          ) -
-            1) *
-          0.2;
+          (Math.hypot((X - 0.015) / 0.21, (Y - 0.08) / 0.19, (Z - 0.36) / 0.33) - 1) * 0.2;
         d = Math.max(d, -cavity);
         mc.field[x + n * y + n * n * z] = -d;
       }
@@ -124,8 +109,7 @@ function starch(material) {
       y = p.getY(i),
       z = p.getZ(i);
     const cavityShade =
-      Math.exp(-((x - 0.015) ** 2 / 0.04 + (y - 0.08) ** 2 / 0.045)) *
-      clamp((0.4 - z) * 2);
+      Math.exp(-((x - 0.015) ** 2 / 0.04 + (y - 0.08) ** 2 / 0.045)) * clamp((0.4 - z) * 2);
     const shade = 0.78 + 0.08 * grain(x * 3, y * 3, z * 3) - 0.67 * cavityShade;
     colors.push(shade, 0.9 * shade - 0.015, 0.71 * shade - 0.03);
   }
@@ -140,9 +124,7 @@ export function createFracture(canvas, onLost) {
     antialias: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, innerWidth < 720 ? 1 : 1.65),
-  );
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, innerWidth < 720 ? 1 : 1.65));
   renderer.setClearColor(0, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -184,11 +166,7 @@ export function createFracture(canvas, onLost) {
   });
   const core = new THREE.Mesh(starch(interiorMat), interiorMat);
   group.add(core);
-  const flecks = new THREE.InstancedMesh(
-    new THREE.TetrahedronGeometry(0.015),
-    shellMat,
-    22,
-  );
+  const flecks = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.015), shellMat, 22);
   group.add(flecks);
   const temp = new THREE.Object3D();
   let width = 0,
@@ -209,11 +187,7 @@ export function createFracture(canvas, onLost) {
       leap = smooth(0.3, 0.42, p),
       push = smooth(0.32, 0.43, p);
     const turn = smooth(0.09, 0.43, p);
-    group.rotation.set(
-      -0.12 + 0.25 * turn,
-      0.35 - 0.35 * turn,
-      -0.66 + 0.73 * turn,
-    );
+    group.rotation.set(-0.12 + 0.25 * turn, 0.35 - 0.35 * turn, -0.66 + 0.73 * turn);
     group.scale.setScalar(0.79 + 0.15 * turn + push * 0.18);
     group.position.set(0, 0.15 * Math.sin(Math.PI * leap) - 0.055 * push, 0);
     for (let i = 0; i < shells.length; i++) {

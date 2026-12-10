@@ -21,11 +21,7 @@ export default function Auth({ register = false }) {
       if (register) await signUp(email, pass);
       else await login(email, pass);
       const next = new URLSearchParams(location.search).get("next");
-      router.push(
-        next && /^\/(studio|metrics|admin|notebook)(\?|$)/.test(next)
-          ? next
-          : "/studio",
-      );
+      router.push(next && /^\/(studio|metrics|admin|notebook)(\?|$)/.test(next) ? next : "/studio");
     } catch (e) {
       fail(e.message);
     } finally {
@@ -38,8 +34,7 @@ export default function Auth({ register = false }) {
         <p className="kicker">Laboratory access</p>
         <h1>{register ? "Join the lab." : "Welcome back."}</h1>
         <p className="lead">
-          Examine the collection and keep your observations in a personal field
-          notebook.
+          Examine the collection and keep your observations in a personal field notebook.
         </p>
         <form className="auth-form" onSubmit={submit}>
           <label>
@@ -66,40 +61,22 @@ export default function Auth({ register = false }) {
               minLength={register ? 10 : 1}
             />
           </label>
-          <button
-            type="button"
-            className="quiet"
-            onClick={() => setShowPass(!showPass)}
-          >
+          <button type="button" className="quiet" onClick={() => setShowPass(!showPass)}>
             {showPass ? "Hide password" : "Show password"}
           </button>
-          {register && (
-            <small>
-              Use at least 10 characters, including a letter and a number.
-            </small>
-          )}
+          {register && <small>Use at least 10 characters, including a letter and a number.</small>}
           {error && <p role="alert">{error}</p>}
           <button className="action" disabled={busy || query === null}>
-            {busy
-              ? "Connecting…"
-              : register
-                ? "Create account ↗"
-                : "Enter the lab ↗"}
+            {busy ? "Connecting…" : register ? "Create account ↗" : "Enter the lab ↗"}
           </button>
         </form>
         {query !== null && (
           <Link href={(register ? "/login" : "/register") + query}>
-            {register
-              ? "Already registered? Sign in"
-              : "New to EJECTA? Create an account"}
+            {register ? "Already registered? Sign in" : "New to EJECTA? Create an account"}
           </Link>
         )}
       </section>
-      <div
-        className="auth-image"
-        role="img"
-        aria-label="Crater rim in amber light"
-      />
+      <div className="auth-image" role="img" aria-label="Crater rim in amber light" />
     </div>
   );
 }

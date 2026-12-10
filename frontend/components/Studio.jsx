@@ -3,7 +3,8 @@ import FocusDial from "./FocusDial";
 import { useState } from "react";
 import Link from "next/link";
 import { classes, api } from "@/lib/client";
-import { useAnalysis } from "@/lib/useAnalysis";
+import { useAnalysis } from "@/hooks/useAnalysis";
+import { useLocalStorage } from "@/hooks/useLocalStorage";
 export default function Studio({ specimens, initial }) {
   const [id, change] = useState(initial || specimens[0]?.id);
   const s = specimens.find((v) => v.id === id);
@@ -15,8 +16,11 @@ export default function Studio({ specimens, initial }) {
     [comparison, compare] = useState(""),
     [position, split] = useState(50);
   const { result, busy, error, analyze, reset } = useAnalysis();
+  // Remembers the last grain you looked at, even after closing the browser.
+  const [lastId, setLastId] = useLocalStorage("ejecta_last_specimen", null);
   function select(next) {
     change(next);
+    setLastId(next);
     setGuess("");
     reset();
     setNote("");
@@ -24,11 +28,7 @@ export default function Studio({ specimens, initial }) {
     compare("");
     setZoom(1);
     setFocus(100);
-    window.history.replaceState(
-      null,
-      "",
-      "/studio?specimen=" + encodeURIComponent(next),
-    );
+    window.history.replaceState(null, "", "/studio?specimen=" + encodeURIComponent(next));
   }
   async function saveNote() {
     setSave("Saving…");
@@ -55,6 +55,12 @@ export default function Studio({ specimens, initial }) {
         </div>
         <Link href="/atlas">Browse atlas ↗</Link>
       </div>
+      {/* Conditional rendering with && : only shown if a different grain was saved */}
+      {lastId && lastId !== id && specimens.some((v) => v.id === lastId) && (
+        <button className="quiet" onClick={() => select(lastId)}>
+          Continue with your last grain ({lastId}) ↺
+        </button>
+      )}
       <div className="studio">
         <section className="instrument">
           <div className="instrument-head">
@@ -79,9 +85,7 @@ export default function Studio({ specimens, initial }) {
                   style={{ clipPath: "inset(0 0 0 " + position + "%)" }}
                 />
               )}
-              {comparison && (
-                <i className="split-line" style={{ left: position + "%" }} />
-              )}
+              {comparison && <i className="split-line" style={{ left: position + "%" }} />}
             </div>
           ) : (
             <div className="lens">
@@ -105,11 +109,7 @@ export default function Studio({ specimens, initial }) {
           {comparison && (
             <label>
               Comparison divider
-              <input
-                type="range"
-                value={position}
-                onChange={(e) => split(+e.target.value)}
-              />
+              <input type="range" value={position} onChange={(e) => split(+e.target.value)} />
             </label>
           )}
         </section>
@@ -117,10 +117,7 @@ export default function Studio({ specimens, initial }) {
           <p className="kicker">Specimen tray</p>
           <label>
             Select a grain
-            <select
-              value={s?.id || ""}
-              onChange={(e) => select(e.target.value)}
-            >
+            <select value={s?.id || ""} onChange={(e) => select(e.target.value)}>
               {!s && <option value="">Select specimen</option>}
               {specimens.map((x) => (
                 <option key={x.id} value={x.id}>
@@ -137,21 +134,14 @@ export default function Studio({ specimens, initial }) {
                 <>
                   <label>
                     Your identification (optional)
-                    <select
-                      value={guess}
-                      onChange={(e) => setGuess(e.target.value)}
-                    >
+                    <select value={guess} onChange={(e) => setGuess(e.target.value)}>
                       <option value="">Skip identification</option>
                       {classes.map((x) => (
                         <option key={x}>{x}</option>
                       ))}
                     </select>
                   </label>
-                  <button
-                    className="action"
-                    disabled={busy}
-                    onClick={() => analyze(s.id, guess)}
-                  >
+                  <button className="action" disabled={busy} onClick={() => analyze(s.id, guess)}>
                     {busy ? "Analyzing specimen…" : "Analyze specimen ↗"}
                   </button>
                 </>
@@ -175,20 +165,12 @@ export default function Studio({ specimens, initial }) {
                       <div className="prob" key={label}>
                         <span>{label}</span>
                         <b>{Math.round(100 * p)}%</b>
-                        <meter
-                          aria-label={label + " probability"}
-                          min="0"
-                          max="1"
-                          value={p}
-                        />
+                        <meter aria-label={label + " probability"} min="0" max="1" value={p} />
                       </div>
                     ))}
                   <label>
                     Compare another specimen
-                    <select
-                      value={comparison}
-                      onChange={(e) => compare(e.target.value)}
-                    >
+                    <select value={comparison} onChange={(e) => compare(e.target.value)}>
                       <option value="">Single specimen</option>
                       {Object.entries(result.references).map(([label, key]) => (
                         <option key={key} value={"/specimens/" + key + ".webp"}>
@@ -210,9 +192,7 @@ export default function Studio({ specimens, initial }) {
                   </label>
                   <button
                     className="action"
-                    disabled={
-                      save === "Saving…" || save === "Saved to notebook."
-                    }
+                    disabled={save === "Saving…" || save === "Saved to notebook."}
                     onClick={saveNote}
                   >
                     Save observation

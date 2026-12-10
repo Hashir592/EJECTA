@@ -62,13 +62,7 @@ function Arrow({ diagonal = false }) {
 }
 function StrataMark() {
   return (
-    <svg
-      aria-hidden="true"
-      width="27"
-      height="26"
-      viewBox="0 0 30 28"
-      fill="currentColor"
-    >
+    <svg aria-hidden="true" width="27" height="26" viewBox="0 0 30 28" fill="currentColor">
       <path d="m2 23 10-19 9-2-11 21-8 3zm12 0 8-16 6 1-8 15-7 3z" />
     </svg>
   );
@@ -105,15 +99,10 @@ export default function Exhibition() {
   const pop = useCallback(() => {
     const ctx = audio.current;
     if (!ctx || !audible.current || ctx.state !== "running") return;
-    const buffer = ctx.createBuffer(
-      1,
-      Math.ceil(ctx.sampleRate * 0.09),
-      ctx.sampleRate,
-    );
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.09), ctx.sampleRate);
     const samples = buffer.getChannelData(0);
     for (let i = 0; i < samples.length; i++)
-      samples[i] =
-        (Math.random() * 2 - 1) * Math.exp(-i / (samples.length * 0.13)) * 0.18;
+      samples[i] = (Math.random() * 2 - 1) * Math.exp(-i / (samples.length * 0.13)) * 0.18;
     const source = ctx.createBufferSource();
     source.buffer = buffer;
     source.connect(ctx.destination);
@@ -142,12 +131,8 @@ export default function Exhibition() {
     const seek = (p) => {
       if (video.seeking || !Number.isFinite(video.duration)) return;
       const progress = ramp(p, clipStart, stops[1]);
-      const lastFrame = Math.max(
-        0,
-        Math.round(video.duration / clipFrameSeconds) - 1,
-      );
-      const seconds =
-        (Math.round(progress * lastFrame) + 0.5) * clipFrameSeconds;
+      const lastFrame = Math.max(0, Math.round(video.duration / clipFrameSeconds) - 1);
+      const seconds = (Math.round(progress * lastFrame) + 0.5) * clipFrameSeconds;
       // Keep one seek in flight and use the latest scroll position when it finishes.
       if (Math.abs(video.currentTime - seconds) > clipFrameSeconds / 2) {
         video.currentTime = seconds;
@@ -171,8 +156,7 @@ export default function Exhibition() {
         load();
         seek(p);
       }
-      const videoBlend =
-        !gentle && !failed && hasFrame ? ramp(r, clipStart, 0.075) : 0;
+      const videoBlend = !gentle && !failed && hasFrame ? ramp(r, clipStart, 0.075) : 0;
       const craterIn = ramp(r, 0.47, 0.6);
       const crater = craterIn * (1 - ramp(r, 0.76, 0.88));
       const grain = ramp(r, 0.76, 0.89);
@@ -181,18 +165,9 @@ export default function Exhibition() {
         "--kernel-opacity",
         String((1 - ramp(r, 0.09, 0.225)) * (1 - videoBlend)),
       );
-      host.style.setProperty(
-        "--clip-opacity",
-        String(videoBlend * (1 - craterIn)),
-      );
-      host.style.setProperty(
-        "--split-opacity",
-        String(fracture * (1 - videoBlend)),
-      );
-      host.style.setProperty(
-        "--rupture-scale",
-        String(gentle ? 1 : 1 + ramp(r, 0.43, 0.6) * 0.18),
-      );
+      host.style.setProperty("--clip-opacity", String(videoBlend * (1 - craterIn)));
+      host.style.setProperty("--split-opacity", String(fracture * (1 - videoBlend)));
+      host.style.setProperty("--rupture-scale", String(gentle ? 1 : 1 + ramp(r, 0.43, 0.6) * 0.18));
       host.style.setProperty("--crater-opacity", String(crater));
       host.style.setProperty(
         "--crater-scale",
@@ -258,27 +233,15 @@ export default function Exhibition() {
   const current = plates[plate];
   return (
     <main className="ex-root">
-      <section
-        className="ex-track"
-        ref={section}
-        aria-label="EJECTA interactive exhibition"
-      >
+      <section className="ex-track" ref={section} aria-label="EJECTA interactive exhibition">
         <div className="ex-stage" ref={stage} data-plate={plate}>
           <header className="ex-header">
             <Link className="ex-brand" href="/" aria-label="EJECTA home">
               <StrataMark />
               EJECTA
             </Link>
-            <nav
-              className="ex-nav"
-              aria-label="Main navigation"
-              data-open={menuOpen}
-            >
-              <Link
-                href="/"
-                aria-current="page"
-                onClick={() => setMenuOpen(false)}
-              >
+            <nav className="ex-nav" aria-label="Main navigation" data-open={menuOpen}>
+              <Link href="/" aria-current="page" onClick={() => setMenuOpen(false)}>
                 Exhibition
               </Link>
               <Link href="/atlas">Specimen atlas</Link>
@@ -318,9 +281,7 @@ export default function Exhibition() {
           <div className="ex-scene-copy" key={plate}>
             <p className="ex-eyebrow">
               <span className="ex-signal" />
-              {plate === 0
-                ? "Interactive science exhibition"
-                : "Exhibition / " + current.name}
+              {plate === 0 ? "Interactive science exhibition" : "Exhibition / " + current.name}
             </p>
             {plate === 0 ? <h1>{current.title}</h1> : <h2>{current.title}</h2>}
             <p className="ex-deck">{current.text}</p>
@@ -351,11 +312,7 @@ export default function Exhibition() {
               <em>{current.material}</em>
             </span>
           </div>
-          <div
-            className="ex-rail"
-            role="navigation"
-            aria-label="Exhibition chapters"
-          >
+          <div className="ex-rail" role="navigation" aria-label="Exhibition chapters">
             {plates.map((item, i) => (
               <button
                 key={item.name}
@@ -373,18 +330,11 @@ export default function Exhibition() {
               <span>/ 04</span>
             </div>
             <span className="ex-bottom-name">{current.name}</span>
-            <button
-              className="ex-scroll"
-              onClick={() => go(plate === 3 ? 0 : plate + 1)}
-            >
+            <button className="ex-scroll" onClick={() => go(plate === 3 ? 0 : plate + 1)}>
               {plate === 3 ? "Back to the kernel" : "Scroll to explore"}
               <span aria-hidden="true">{plate === 3 ? "↑" : "↓"}</span>
             </button>
-            <button
-              className="ex-sound"
-              onClick={toggleSound}
-              aria-pressed={sound}
-            >
+            <button className="ex-sound" onClick={toggleSound} aria-pressed={sound}>
               <span className="ex-wave" aria-hidden="true">
                 <i />
                 <i />

@@ -15,7 +15,6 @@ export default function ProtectedRoute({ children, role }) {
   }, [loading, user, router, pathname]);
 
   if (loading || !user) return <p className="lead">Checking your access…</p>;
-  if (role && user.role !== role)
-    return <p role="alert">403 — this page is for {role}s only.</p>;
+  if (role && user.role !== role) return <p role="alert">403 — this page is for {role}s only.</p>;
   return children;
 }

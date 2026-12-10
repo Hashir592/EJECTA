@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api } from "./client";
+import { api } from "@/lib/client";
 export function useResource(path) {
   const [data, setData] = useState(null),
     [error, fail] = useState("");

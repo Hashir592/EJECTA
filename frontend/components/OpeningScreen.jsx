@@ -36,9 +36,7 @@ export default function OpeningScreen() {
         <div className="ejecta-opening-title" aria-hidden="true">
           {Array.from("EJECTA", (letter, index) => (
             <span className="ejecta-opening-letter" key={index}>
-              <span style={{ animationDelay: `${220 + index * 102}ms` }}>
-                {letter}
-              </span>
+              <span style={{ animationDelay: `${220 + index * 102}ms` }}>{letter}</span>
             </span>
           ))}
         </div>

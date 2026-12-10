@@ -25,20 +25,13 @@ export default function Frame({ children }) {
         </Link>
         <nav>
           {links.map(([url, title]) => (
-            <Link
-              key={url}
-              aria-current={path === url ? "page" : undefined}
-              href={url}
-            >
+            <Link key={url} aria-current={path === url ? "page" : undefined} href={url}>
               {title}
             </Link>
           ))}
         </nav>
         {user ? (
-          <button
-            className="quiet"
-            onClick={logout}
-          >
+          <button className="quiet" onClick={logout}>
             Sign out
           </button>
         ) : (
