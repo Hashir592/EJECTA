@@ -1,5 +1,5 @@
 "use client";
-// Animated home page (GSAP + three.js libraries). Lab 7: useRef, useEffect with cleanup, useCallback; Lab 5: event handling.
+// Animated home page: the scroll position drives a video, images and CSS variables (no animation library). Lab 7: useRef, useEffect with cleanup, useCallback; Lab 5: event handling.
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./exhibition.css";
