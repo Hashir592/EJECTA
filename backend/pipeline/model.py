@@ -1,3 +1,4 @@
+# Project brief (AI) step 4 of 5: train the model and save it.
 """Fit and atomically publish a versioned model and its held-out evaluation."""
 import json
 import logging

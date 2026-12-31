@@ -1,3 +1,4 @@
+# Project brief (AI) step 2 of 5: clean the data.
 """Normalize records, deduplicate source IDs and filter training-only extreme outliers."""
 import numpy as np
 import pandas as pd

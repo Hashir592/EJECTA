@@ -1,6 +1,8 @@
 services:
   mongo:
     image: mongo:7
+    ports:
+      - '127.0.0.1:27017:27017'  # so a locally run backend (uvicorn) and MongoDB Compass can connect
     volumes:
       - mongo-data:/data/db
     healthcheck:
@@ -33,7 +35,6 @@ services:
   frontend:
     build: ./frontend
     environment:
-      API_URL: http://backend:8000
       CATALOG_URL: http://catalog:4001
     ports:
       - "127.0.0.1:${WEB_PORT:-3000}:3000"

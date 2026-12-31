@@ -1,3 +1,4 @@
+// Node.js + Express microservice (project brief). Serves the specimen catalog as JSON: GET /health, /specimens, /specimens/:id.
 import express from "express";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";

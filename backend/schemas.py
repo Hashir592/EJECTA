@@ -1,3 +1,4 @@
+# Lab 12: Pydantic models. FastAPI uses them to validate request bodies and shape responses.
 """JSON request and response contracts used by the studio and field notebook."""
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator

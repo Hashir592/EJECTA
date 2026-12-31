@@ -453,4 +453,40 @@ button:disabled {
   }
 }
 
-.focus-unit{display:flex;align-items:center;gap:12px;font-size:.86rem}.focus-unit small{color:#c7c2b3;font-size:.67rem}.dial{width:48px;height:48px;flex:none;touch-action:none;cursor:ns-resize;position:relative;border:2px solid #7d796a;border-radius:50%;background:repeating-conic-gradient(#555247 0deg 3deg,#272621 3deg 7deg);box-shadow:0 3px 7px #12120e}.dial i{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#696657,#37362e)}.dial i:after{content:"";position:absolute;left:calc(50% - 1px);top:1px;width:2px;height:9px;background:#f3ae5c}
+.focus-unit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+.focus-unit small {
+  color: #c7c2b3;
+  font-size: 0.67rem;
+}
+.dial {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  touch-action: none;
+  cursor: ns-resize;
+  position: relative;
+  border: 2px solid #7d796a;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#555247 0deg 3deg, #272621 3deg 7deg);
+  box-shadow: 0 3px 7px #12120e;
+}
+.dial i {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #696657, #37362e);
+}
+.dial i:after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 1px;
+  width: 2px;
+  height: 9px;
+  background: #f3ae5c;
+}

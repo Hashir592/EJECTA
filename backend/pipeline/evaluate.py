@@ -1,3 +1,4 @@
+# Project brief (AI) step 5 of 5: evaluate the model on held-out data (metrics + ROC curves).
 """Evaluate each held-out grain using macro metrics and class-specific ROC curves."""
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support, confusion_matrix, roc_curve, auc
 from .gather import FEATURES
